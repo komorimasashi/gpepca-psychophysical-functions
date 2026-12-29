@@ -38,6 +38,17 @@ FIG8_MPL_DIR=.mpl311 .venv/bin/python scripts/reproduce.py
 
 ## ライセンスと引用
 
-解析コードと利用ドキュメントには [MIT License](LICENSE) を適用します。観測データ・保存モデル・論文本文・掲載図版は、コード用MITライセンスの適用範囲に含みません。これらの再利用条件は別途確認してください。
+| 対象 | ライセンス |
+|---|---|
+| 解析・作図・検査のコード、可視化ツール、利用文書 | [MIT License](LICENSE) |
+| [実験データと輪郭復元係数](data/)、[解析結果](results/)、[論文の図1〜11](paper/figures/) | [CC BY 4.0（表示 4.0 国際）](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 
-本解析を用いた研究では、上記論文を引用してください。
+`data/shape/` のRコードとREADMEにもMITを適用します。[図表とプログラムの対応表](docs/reproduction_map.json)の照合用の数値には、解析結果と同じくCC BY 4.0を適用します。
+
+データや図版は、営利目的を含め、改変・再配布できます。共有時は著作者と出典を示し、ライセンスへのリンクを添えてください。改変した場合は、その旨を明記してください。[CC BY 4.0の全文](LICENSES/CC-BY-4.0.txt)を同梱しています。
+
+図1の出典表示例
+
+> 小森政嗣・石橋英朗・田中翔「心理物理関数の形として個人差を捉える」[図1](https://github.com/komorimasashi/gpepca-psychophysical-functions/blob/main/paper/figures/golden_within_gp_posteriors.pdf)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）
+
+研究で利用する際は、上記論文の引用をお願いします。実験データについては[各実験の出典](DATA.md)もご参照ください。

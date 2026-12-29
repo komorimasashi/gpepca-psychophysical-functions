@@ -1,6 +1,8 @@
 # Shampoo Bottle Harmonic Reconstruction Source
 
-このフォルダは、最大値などの PC 座標を `pcscore` に入れて、シャンプーボトル形状の軌跡を復元する R コード一式の保管コピーです。
+シャンプーボトルの輪郭を復元するための係数とRコードを収録しています。[データの仕様と出典](../../DATA.md)もご参照ください。
+
+このフォルダのCSVとJSONには [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt) を、`tanakakanatama.R` とこのREADMEには [MIT License](../../LICENSE) を適用します。
 
 ## Files
 
@@ -12,6 +14,8 @@
   - 平均形状係数。
 - `sdev.csv`
   - 主成分の標準偏差。
+- `base_payload.json`
+  - 対話的な可視化に使う輪郭復元係数と矢印の設定。
 
 ## Note
 
