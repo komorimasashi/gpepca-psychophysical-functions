@@ -1,0 +1,61 @@
+{
+  "random_checks": [
+    {
+      "d": 3,
+      "participants": 7,
+      "L": 1,
+      "objective": 4.611148571526817,
+      "lower_bound": 4.61114857152682,
+      "min_random_gap": 0.20815369288119356
+    },
+    {
+      "d": 3,
+      "participants": 7,
+      "L": 2,
+      "objective": 4.012375402163956,
+      "lower_bound": 4.012375402163955,
+      "min_random_gap": 0.2570821412960651
+    },
+    {
+      "d": 8,
+      "participants": 6,
+      "L": 3,
+      "objective": 14.391003714687734,
+      "lower_bound": 14.39100371468773,
+      "min_random_gap": 0.05556425808648413
+    },
+    {
+      "d": 2,
+      "participants": 5,
+      "L": 2,
+      "objective": 1.1768683275868694,
+      "lower_bound": 1.1768683275868694,
+      "min_random_gap": 0.025264405438178095
+    }
+  ],
+  "alternating_counterexample": {
+    "gram_eigenvalues": [
+      10,
+      5,
+      0
+    ],
+    "updated_covariance": [
+      [
+        4.333333333333334,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "updated_gram_eigenvalues": [
+      5.000000000000001,
+      2.3076923076923075,
+      -2.272082756420406e-16
+    ],
+    "retained_axis_alignment": 1.0000000000000002,
+    "global_objective": 1.4712438795175895,
+    "nonglobal_fixed_point_objective": 2.1995056031901408
+  }
+}

@@ -1,0 +1,6 @@
+# Python 3.12.1, macOS. See REPRODUCING.md for the Fig. 8 rendering environment.
+numpy==2.2.6
+scipy==1.16.3
+pandas==2.3.3
+matplotlib==3.10.8
+joblib==1.6.0

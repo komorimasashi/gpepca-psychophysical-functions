@@ -1,0 +1,231 @@
+{
+  "n": 20,
+  "common_points": 997,
+  "interval": [
+    -1,
+    1
+  ],
+  "integration": "trapezoidal; Lebesgue dr; 1601 equally spaced points",
+  "GP_ratios": [
+    0.6945567436695994,
+    0.176307013434644,
+    0.04288623498528661,
+    0.03816246071743598,
+    0.02157011268985525
+  ],
+  "L2_ratios": [
+    0.7062734212424437,
+    0.1671613292773268,
+    0.044591570384960096,
+    0.039967799189368845,
+    0.02213743278015038
+  ],
+  "rank_comparisons": [
+    {
+      "components": 1,
+      "method": "GP",
+      "L2_captured_fraction": 0.7056596855709844,
+      "uncertainty_captured_fraction": 0.6945567436696,
+      "mean_integrated_squared_error": 0.36159804140541585,
+      "rms_error_over_interval_and_people": 0.4252046809510779,
+      "KL_sum_profiled": 95.6499937964971
+    },
+    {
+      "components": 1,
+      "method": "L2",
+      "L2_captured_fraction": 0.706273421242444,
+      "uncertainty_captured_fraction": 0.6939630797717307,
+      "mean_integrated_squared_error": 0.3608440651206141,
+      "rms_error_over_interval_and_people": 0.424761147658666,
+      "KL_sum_profiled": 95.72600635087935
+    },
+    {
+      "components": 2,
+      "method": "GP",
+      "L2_captured_fraction": 0.8728456167910482,
+      "uncertainty_captured_fraction": 0.8708637571042437,
+      "mean_integrated_squared_error": 0.15620957670601116,
+      "rms_error_over_interval_and_people": 0.27947233915542624,
+      "KL_sum_profiled": 67.28913989653363
+    },
+    {
+      "components": 2,
+      "method": "L2",
+      "L2_captured_fraction": 0.8734347505197708,
+      "uncertainty_captured_fraction": 0.8702473414141972,
+      "mean_integrated_squared_error": 0.15548582398853059,
+      "rms_error_over_interval_and_people": 0.27882415963159524,
+      "KL_sum_profiled": 67.45638597354633
+    },
+    {
+      "components": 3,
+      "method": "GP",
+      "L2_captured_fraction": 0.9172804191082727,
+      "uncertainty_captured_fraction": 0.9137499920895302,
+      "mean_integrated_squared_error": 0.1016212763594742,
+      "rms_error_over_interval_and_people": 0.22541215180139934,
+      "KL_sum_profiled": 51.388927470331346
+    },
+    {
+      "components": 3,
+      "method": "L2",
+      "L2_captured_fraction": 0.9180263209047308,
+      "uncertainty_captured_fraction": 0.9129566423738813,
+      "mean_integrated_squared_error": 0.10070493355674481,
+      "rms_error_over_interval_and_people": 0.22439355333514466,
+      "KL_sum_profiled": 51.656913194031944
+    },
+    {
+      "components": 4,
+      "method": "GP",
+      "L2_captured_fraction": 0.9574077439043307,
+      "uncertainty_captured_fraction": 0.9519124528069661,
+      "mean_integrated_squared_error": 0.05232472627172593,
+      "rms_error_over_interval_and_people": 0.16174783811805019,
+      "KL_sum_profiled": 36.40641883991421
+    },
+    {
+      "components": 4,
+      "method": "L2",
+      "L2_captured_fraction": 0.9579941200940996,
+      "uncertainty_captured_fraction": 0.9513383202673149,
+      "mean_integrated_squared_error": 0.05160436119989191,
+      "rms_error_over_interval_and_people": 0.16063057180980822,
+      "KL_sum_profiled": 36.64140313846751
+    },
+    {
+      "components": 5,
+      "method": "GP",
+      "L2_captured_fraction": 0.9798340625191737,
+      "uncertainty_captured_fraction": 0.9734825654968213,
+      "mean_integrated_squared_error": 0.024773920318446642,
+      "rms_error_over_interval_and_people": 0.11129672124201737,
+      "KL_sum_profiled": 25.542753756733028
+    },
+    {
+      "components": 5,
+      "method": "L2",
+      "L2_captured_fraction": 0.9801315528742499,
+      "uncertainty_captured_fraction": 0.9732026715443273,
+      "mean_integrated_squared_error": 0.02440845244177689,
+      "rms_error_over_interval_and_people": 0.11047273971839588,
+      "KL_sum_profiled": 25.692327115407103
+    }
+  ],
+  "score_correlations_5x5": [
+    [
+      0.9994753492295103,
+      -0.025886317092461992,
+      0.018324130064693443,
+      0.00019935956263770498,
+      0.0003628520395272549
+    ],
+    [
+      0.026230885020375596,
+      0.998391435368226,
+      -0.017935167939007724,
+      -0.03588242890324141,
+      0.012921587606548627
+    ],
+    [
+      -0.017320311332221255,
+      0.025195961628501084,
+      0.9838473045126725,
+      0.12907659721662545,
+      -0.11028594447460115
+    ],
+    [
+      0.0028886194506508828,
+      0.03292885917678687,
+      -0.12573382609459163,
+      0.9900968266442063,
+      0.04943989890774009
+    ],
+    [
+      -0.0026702742450376163,
+      -0.010749187109640143,
+      0.11347659220577166,
+      -0.03542157474413153,
+      0.990987385107302
+    ]
+  ],
+  "principal_angles_3d_deg": [
+    10.424641395043823,
+    1.3806989452551364,
+    0.34837504776042544
+  ],
+  "orthonormal_scores_procrustes_relative_error": 0.10587753336474376,
+  "geometry": {
+    "2": {
+      "native_distance_pearson": 0.9986379433050808,
+      "native_distance_spearman": 0.9985041136873598,
+      "orthonormal_score_distance_pearson": 0.9976159902078034
+    },
+    "3": {
+      "native_distance_pearson": 0.9984923282813658,
+      "native_distance_spearman": 0.9980369772599038,
+      "orthonormal_score_distance_pearson": 0.9884646925469541
+    }
+  },
+  "same_rank_component_function_L2_cosines": [
+    0.9999098932232457,
+    0.9983179744244217,
+    0.9855813061787534
+  ],
+  "between_methods_reconstruction_rms": 0.04130733354096434,
+  "between_methods_reconstruction_max_abs": 0.16881593346421542,
+  "participant_reconstruction_rms": [
+    0.07445880582218367,
+    0.0547488476764068,
+    0.07255089650177295,
+    0.048746427572792454,
+    0.0284590447680466,
+    0.025933355763327486,
+    0.03916629317992284,
+    0.05543950744713634,
+    0.034572072000121024,
+    0.022206478817184568,
+    0.025020723425379567,
+    0.03414639625852029,
+    0.03354267439671841,
+    0.012713745038330159,
+    0.010071012580949253,
+    0.04294167680260654,
+    0.05240846259078512,
+    0.018780952868069096,
+    0.043612596951441984,
+    0.01185595718118374
+  ],
+  "quadrature_convergence": {
+    "401": {
+      "ratios": [
+        0.7062713482597427,
+        0.16716173336761198,
+        0.0445922826628886,
+        0.03996810722844078,
+        0.02213758548957193
+      ],
+      "max_subspace_angle_3d_vs_1601": 0.0022866016632678192
+    },
+    "801": {
+      "ratios": [
+        0.706273006663763,
+        0.16716141009794422,
+        0.04459171282484458,
+        0.039967860794773796,
+        0.022137463322642846
+      ],
+      "max_subspace_angle_3d_vs_1601": 0.00045731184264133975
+    },
+    "1601": {
+      "ratios": [
+        0.7062734212424437,
+        0.1671613292773268,
+        0.044591570384960096,
+        0.039967799189368845,
+        0.02213743278015038
+      ]
+    }
+  },
+  "interpretation": "Descriptive reconstruction of estimated functions, not held-out predictive accuracy or psychological validity."
+}

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.mpl311/
+models/*.pkl
+results/figures/
+results/figure_comparison.csv
+*.partial

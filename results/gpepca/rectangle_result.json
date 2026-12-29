@@ -1,0 +1,58 @@
+{
+  "n": 20,
+  "d": 997,
+  "jitter": 1e-06,
+  "old_iterations": 2,
+  "old_converged": true,
+  "old_ratio": [
+    0.7344437418361345,
+    0.18643196780160945,
+    0.04534910275184376
+  ],
+  "old_objective": 51.38892749510189,
+  "old_profile_objective": 51.38892745435106,
+  "variants": {
+    "same_jitter": {
+      "ratio": [
+        0.6945567576642211,
+        0.17630701400785798,
+        0.042886233452509755
+      ],
+      "objective_original": 51.38892746865923,
+      "objective_gap_old_minus_closed": 2.6442656064773473e-08,
+      "max_subspace_angle_deg": 4.916167018316349e-09,
+      "score_correlations": [
+        1.0000000000000007,
+        1.0000000000000007,
+        0.9999999999999993
+      ],
+      "basis_relative_difference": 2.7217076696059783e-11,
+      "reconstruction_relative_difference": 2.6585684877736866e-11,
+      "reconstruction_max_absolute_difference": 8.859801781113674e-11,
+      "covariance_relative_difference": 7.029684646747995e-11,
+      "max_predictive_variance_difference_without_solve_jitter": 1.4168257072635298e-11,
+      "global_formula_objective": null
+    },
+    "unregularized": {
+      "ratio": [
+        0.6945567436695994,
+        0.176307013434644,
+        0.04288623498528661
+      ],
+      "objective_original": 51.3889274445867,
+      "objective_gap_old_minus_closed": 5.051519025300877e-08,
+      "max_subspace_angle_deg": 3.0419897897623965e-06,
+      "score_correlations": [
+        1.0000000000000007,
+        1.0000000000000007,
+        0.9999999999999971
+      ],
+      "basis_relative_difference": 9.530791598422751e-09,
+      "reconstruction_relative_difference": 1.4482394145290352e-08,
+      "reconstruction_max_absolute_difference": 4.063408380605704e-08,
+      "covariance_relative_difference": 3.3907759364261656e-08,
+      "max_predictive_variance_difference_without_solve_jitter": 7.355550675973552e-09,
+      "global_formula_objective": 51.38892747033122
+    }
+  }
+}

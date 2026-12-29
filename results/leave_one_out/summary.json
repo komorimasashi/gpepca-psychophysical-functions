@@ -1,0 +1,83 @@
+{
+  "full_cumulative_ratio_3": 0.91374999208953,
+  "full_lambda3_over_lambda4": 1.1237806519560305,
+  "metrics": {
+    "angle_Cfull_2d_deg": {
+      "min": 1.1989052105138944,
+      "median": 2.388040022287596,
+      "max": 7.611940196457834,
+      "max_participant": 17,
+      "min_participant": 11
+    },
+    "angle_L2_2d_deg": {
+      "min": 1.070753126170729,
+      "median": 2.5420397641025843,
+      "max": 7.538244870181411,
+      "max_participant": 17,
+      "min_participant": 11
+    },
+    "angle_Cfull_3d_deg": {
+      "min": 1.7255126844047426,
+      "median": 7.144855105376122,
+      "max": 84.14277379197762,
+      "max_participant": 1,
+      "min_participant": 12
+    },
+    "angle_L2_3d_deg": {
+      "min": 1.61198336604534,
+      "median": 6.995787180754686,
+      "max": 83.46810454782218,
+      "max_participant": 1,
+      "min_participant": 12
+    },
+    "PC1_curve_cosine": {
+      "min": 0.9982115441475091,
+      "median": 0.9994113161830962,
+      "max": 0.9999049047374103,
+      "max_participant": 1,
+      "min_participant": 5
+    },
+    "PC2_curve_cosine": {
+      "min": 0.9910326987275075,
+      "median": 0.9986705076240423,
+      "max": 0.9999259270287868,
+      "max_participant": 6,
+      "min_participant": 17
+    },
+    "PC3_curve_cosine": {
+      "min": 0.11034564109626754,
+      "median": 0.992683189840817,
+      "max": 0.99967169192862,
+      "max_participant": 12,
+      "min_participant": 1
+    },
+    "reconstruction_RMSE": {
+      "min": 0.014651142849437354,
+      "median": 0.03389391247791897,
+      "max": 0.2022955200510792,
+      "max_participant": 1,
+      "min_participant": 11
+    },
+    "reconstruction_max_abs": {
+      "min": 0.052851233070789955,
+      "median": 0.11512512367849481,
+      "max": 0.8337461518251958,
+      "max_participant": 7,
+      "min_participant": 11
+    },
+    "cumulative_ratio_3": {
+      "min": 0.9105111785459372,
+      "median": 0.9142943323101325,
+      "max": 0.9294152774077756,
+      "max_participant": 1,
+      "min_participant": 6
+    },
+    "lambda3_over_lambda4": {
+      "min": 1.0131053801799408,
+      "median": 1.1670679683495684,
+      "max": 1.494204920990456,
+      "max_participant": 1,
+      "min_participant": 19
+    }
+  }
+}

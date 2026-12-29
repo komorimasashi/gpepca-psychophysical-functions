@@ -1,0 +1,387 @@
+{
+  "date_jst": "2026-12-29",
+  "scope": "Reanalysis manuscript. Bounds [0.03, 200]. Figure assets and table cells for comparison only.",
+  "manuscript": {
+    "included": false,
+    "journal": "心理学評論",
+    "accepted": "2026-12-15",
+    "version": "revise_mk_reanalysis.tex"
+  },
+  "figures": [
+    {
+      "number": 1,
+      "title": "長方形の個人別GP事後分布",
+      "code": "analysis/rectangle/run_condition_common.py",
+      "published_asset": "paper/figures/golden_within_gp_posteriors.pdf",
+      "published_sha256": "0ef749ebeec745a686525c27047a2bf6971f39e0079cd1e9b7f09d8444f67c83",
+      "generated": "results/figures/golden_within_gp_posteriors.pdf"
+    },
+    {
+      "number": 2,
+      "title": "長方形の正規直交得点",
+      "code": "analysis/rectangle/run_condition_common.py",
+      "published_asset": "paper/figures/golden_within_latent_space.pdf",
+      "published_sha256": "4ba5d45aead593ad849d703029144a2956e44881bd8e18afeaea34ef15659eb6",
+      "generated": "results/figures/golden_within_latent_space.pdf"
+    },
+    {
+      "number": 3,
+      "title": "長方形の成分別復元関数",
+      "code": "analysis/rectangle/run_condition_common.py",
+      "published_asset": "paper/figures/golden_within_component_functions.pdf",
+      "published_sha256": "3ad7bc1e96691bfc54478cfae7d6e8dd30b9964c91e8f9cbaac7b41da0e002f0",
+      "generated": "results/figures/golden_within_component_functions.pdf"
+    },
+    {
+      "number": 4,
+      "title": "C/D最大効用形状",
+      "code": "analysis/figures/plot_shapes.py",
+      "published_asset": "paper/figures/shampoo_CD_pc123_max_2sd.pdf",
+      "published_sha256": "62bb3a4c176a305c3d8b98481bbcc383b1c392fb72bd2b56679f1e64cec86b32",
+      "generated": "results/figures/shampoo_CD_pc123_max_2sd.pdf"
+    },
+    {
+      "number": 5,
+      "title": "C/D最小効用形状",
+      "code": "analysis/figures/plot_shapes.py",
+      "published_asset": "paper/figures/shampoo_CD_pc123_min_2sd.pdf",
+      "published_sha256": "909f177a079dbf12a905f45b89ee81696897ade6b8432e83c96de4e8e5da8ae7",
+      "generated": "results/figures/shampoo_CD_pc123_min_2sd.pdf"
+    },
+    {
+      "number": 6,
+      "title": "Cの可視化画面",
+      "code": "scripts/render_tool.py",
+      "published_asset": "paper/figures/shampoo_tool_C.png",
+      "published_sha256": "6fa987021e0c9365ed4d01848792ea0fb6f0e221b2eacce03078ba171b95c263",
+      "generated": "results/figures/shampoo_tool_C.png"
+    },
+    {
+      "number": 7,
+      "title": "Dの可視化画面",
+      "code": "scripts/render_tool.py",
+      "published_asset": "paper/figures/shampoo_tool_D.png",
+      "published_sha256": "3935a0ed5ae4c9e5a525e30d16e73013a823ee33741412799341536ad2a709ba",
+      "generated": "results/figures/shampoo_tool_D.png"
+    },
+    {
+      "number": 8,
+      "title": "長方形の参加者除外曲線",
+      "code": "analysis/figures/plot_leave_one_out.py",
+      "published_asset": "paper/figures/rectangle_leave_one_out.png",
+      "published_sha256": "cb09fc3199e3070c05971b6283d7d79d0a9fbeaeade02671153c115159a89211",
+      "generated": "results/figures/rectangle_leave_one_out.png"
+    },
+    {
+      "number": 9,
+      "title": "A/B/E最大効用形状",
+      "code": "analysis/figures/plot_shapes.py",
+      "published_asset": "paper/figures/shampoo_ABE_pc123_max_2sd.pdf",
+      "published_sha256": "d2bdea83edd3a3307452a79e082ff10adc2f6b56bc1185481d2757d865e7d28b",
+      "generated": "results/figures/shampoo_ABE_pc123_max_2sd.pdf"
+    },
+    {
+      "number": 10,
+      "title": "A/B/E最小効用形状",
+      "code": "analysis/figures/plot_shapes.py",
+      "published_asset": "paper/figures/shampoo_ABE_pc123_min_2sd.pdf",
+      "published_sha256": "93c4b5e0bd3503ca428cfcdb7f16123bea4b656cce5b8f47c90d4290cc07fa9e",
+      "generated": "results/figures/shampoo_ABE_pc123_min_2sd.pdf"
+    },
+    {
+      "number": 11,
+      "title": "Cの12名の個人別GPPL事後分布",
+      "code": "analysis/figures/plot_posteriors.py",
+      "published_asset": "paper/figures/shampoo_C_individual_posteriors_pc1_slice.pdf",
+      "published_sha256": "df9813b990ad69c1938b3da6ca96d43b56d4ec6248c27d880056a75adda13795",
+      "generated": "results/figures/shampoo_C_individual_posteriors_pc1_slice.pdf"
+    }
+  ],
+  "tables": [
+    {
+      "number": 1,
+      "code": "analysis/gpepca/compute.py",
+      "sources": [
+        "results/gpepca/rectangle_result.json"
+      ]
+    },
+    {
+      "number": 2,
+      "code": "analysis/fpca/compare.py",
+      "sources": [
+        "results/fpca/results.json",
+        "results/fpca/results.json"
+      ]
+    },
+    {
+      "number": 3,
+      "code": "analysis/shampoo/refit.py",
+      "sources": [
+        "results/shampoo/shampoo_constrained_gpepca_2400/concept_A/kernel_hyperparameters.csv",
+        "results/shampoo/shampoo_constrained_gpepca_2400/concept_B/kernel_hyperparameters.csv",
+        "results/shampoo/shampoo_constrained_gpepca_2400/concept_C/kernel_hyperparameters.csv",
+        "results/shampoo/shampoo_constrained_gpepca_2400/concept_D/kernel_hyperparameters.csv",
+        "results/shampoo/shampoo_constrained_gpepca_2400/concept_E/kernel_hyperparameters.csv"
+      ]
+    },
+    {
+      "number": 4,
+      "code": "analysis/shampoo/refit.py",
+      "sources": [
+        "results/gpepca/shampoo_A_result.json",
+        "results/gpepca/shampoo_B_result.json",
+        "results/gpepca/shampoo_C_result.json",
+        "results/gpepca/shampoo_D_result.json",
+        "results/gpepca/shampoo_E_result.json"
+      ]
+    },
+    {
+      "number": 5,
+      "code": "analysis/leave_one_out/analyze.py",
+      "sources": [
+        "results/leave_one_out/summary.json",
+        "results/leave_one_out/summary.json",
+        "results/leave_one_out/summary.json",
+        "results/leave_one_out/summary.json",
+        "results/leave_one_out/summary.json"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "D1",
+      "path": "data/rectangle"
+    },
+    {
+      "id": "D2",
+      "path": "data/shampoo"
+    },
+    {
+      "id": "D3",
+      "path": "data/shape"
+    },
+    {
+      "id": "D4",
+      "path": "models/rectangle.pkl"
+    },
+    {
+      "id": "D5",
+      "path": "results/gpepca"
+    },
+    {
+      "id": "D6",
+      "path": "results/shampoo/tool_payload"
+    },
+    {
+      "id": "D7",
+      "path": "results/leave_one_out"
+    }
+  ],
+  "table_cell_checks": [
+    {
+      "table": 1,
+      "row": "寄与率（%）",
+      "published": [
+        "69.46",
+        "17.63",
+        "4.29",
+        "91.37"
+      ],
+      "source": "results/gpepca/rectangle_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 2,
+      "row": "得点相関",
+      "published": [
+        "0.9995",
+        "0.9984",
+        "0.9838"
+      ],
+      "source": "results/fpca/results.json",
+      "field": "diagonal(score_correlations_5x5)"
+    },
+    {
+      "table": 2,
+      "row": "変動曲線の類似度",
+      "published": [
+        "0.9999",
+        "0.9983",
+        "0.9856"
+      ],
+      "source": "results/fpca/results.json",
+      "field": "same_rank_component_function_L2_cosines"
+    },
+    {
+      "table": 3,
+      "row": "A",
+      "published": [
+        "1.78",
+        "2.37",
+        "4.12",
+        "18.14"
+      ],
+      "source": "results/shampoo/shampoo_constrained_gpepca_2400/concept_A/kernel_hyperparameters.csv",
+      "field": "length_feature_1/2/3; kernel_variance"
+    },
+    {
+      "table": 3,
+      "row": "B",
+      "published": [
+        "1.60",
+        "1.99",
+        "4.35",
+        "9.45"
+      ],
+      "source": "results/shampoo/shampoo_constrained_gpepca_2400/concept_B/kernel_hyperparameters.csv",
+      "field": "length_feature_1/2/3; kernel_variance"
+    },
+    {
+      "table": 3,
+      "row": "C",
+      "published": [
+        "1.49",
+        "2.37",
+        "17.57",
+        "21.59"
+      ],
+      "source": "results/shampoo/shampoo_constrained_gpepca_2400/concept_C/kernel_hyperparameters.csv",
+      "field": "length_feature_1/2/3; kernel_variance"
+    },
+    {
+      "table": 3,
+      "row": "D",
+      "published": [
+        "1.83",
+        "2.91",
+        "6.02",
+        "14.93"
+      ],
+      "source": "results/shampoo/shampoo_constrained_gpepca_2400/concept_D/kernel_hyperparameters.csv",
+      "field": "length_feature_1/2/3; kernel_variance"
+    },
+    {
+      "table": 3,
+      "row": "E",
+      "published": [
+        "2.09",
+        "2.25",
+        "75.27",
+        "18.29"
+      ],
+      "source": "results/shampoo/shampoo_constrained_gpepca_2400/concept_E/kernel_hyperparameters.csv",
+      "field": "length_feature_1/2/3; kernel_variance"
+    },
+    {
+      "table": 4,
+      "row": "A ふんわりとしたボリュームのあるスタイリング",
+      "published": [
+        "43.96",
+        "32.54",
+        "10.08",
+        "86.58"
+      ],
+      "source": "results/gpepca/shampoo_A_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 4,
+      "row": "B しっとりとしたまとまりのあるスタイリング",
+      "published": [
+        "61.49",
+        "18.83",
+        "8.27",
+        "88.58"
+      ],
+      "source": "results/gpepca/shampoo_B_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 4,
+      "row": "C 男性向け",
+      "published": [
+        "48.76",
+        "34.68",
+        "6.47",
+        "89.91"
+      ],
+      "source": "results/gpepca/shampoo_C_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 4,
+      "row": "D 女性向け",
+      "published": [
+        "36.72",
+        "32.30",
+        "16.07",
+        "85.09"
+      ],
+      "source": "results/gpepca/shampoo_D_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 4,
+      "row": "E 家族向け",
+      "published": [
+        "58.43",
+        "30.71",
+        "6.61",
+        "95.75"
+      ],
+      "source": "results/gpepca/shampoo_E_result.json",
+      "field": "variants.unregularized.ratio; cumulative=sum(before rounding)"
+    },
+    {
+      "table": 5,
+      "row": "第1成分の曲線の類似度",
+      "published": [
+        "0.9994",
+        "0.9982"
+      ],
+      "source": "results/leave_one_out/summary.json",
+      "field": "metrics.PC1_curve_cosine.median/min"
+    },
+    {
+      "table": 5,
+      "row": "第2成分の曲線の類似度",
+      "published": [
+        "0.9987",
+        "0.9910"
+      ],
+      "source": "results/leave_one_out/summary.json",
+      "field": "metrics.PC2_curve_cosine.median/min"
+    },
+    {
+      "table": 5,
+      "row": "第3成分の曲線の類似度",
+      "published": [
+        "0.9927",
+        "0.1103"
+      ],
+      "source": "results/leave_one_out/summary.json",
+      "field": "metrics.PC3_curve_cosine.median/min"
+    },
+    {
+      "table": 5,
+      "row": "上位2成分の最大主角",
+      "published": [
+        "2.39",
+        "7.61"
+      ],
+      "source": "results/leave_one_out/summary.json",
+      "field": "metrics.angle_Cfull_2d_deg.median/max"
+    },
+    {
+      "table": 5,
+      "row": "上位3成分の最大主角",
+      "published": [
+        "7.14",
+        "84.14"
+      ],
+      "source": "results/leave_one_out/summary.json",
+      "field": "metrics.angle_Cfull_3d_deg.median/max"
+    }
+  ],
+  "table_cell_count": 60
+}

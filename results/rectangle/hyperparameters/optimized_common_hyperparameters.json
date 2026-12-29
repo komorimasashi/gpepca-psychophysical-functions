@@ -1,0 +1,14 @@
+{
+  "method": "Shared parameters maximize the sum of participant log marginal likelihoods using all observations; no cross-validation.",
+  "standardization": "within participant",
+  "jitter": 1e-06,
+  "final_full_data_parameters": {
+    "signal_variance": 0.7166936719165321,
+    "length": 0.21106959092908287,
+    "noise_variance": 0.3246109772285403
+  },
+  "final_full_data_negative_log_marginal_likelihood": 1056.2770332122195,
+  "optimizer_success": true,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "optimizer_iterations": 13
+}

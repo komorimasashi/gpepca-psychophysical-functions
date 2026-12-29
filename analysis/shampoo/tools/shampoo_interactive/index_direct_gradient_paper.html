@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shampoo GP-ePCA Explorer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #171a1f;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --blue: #2563eb;
+      --red: #dc2626;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body.paper-shot {
+      overflow: hidden;
+    }
+    body.paper-shot main {
+      height: 100vh;
+      min-height: 0;
+      grid-template-columns: 292px minmax(0, 1fr) !important;
+    }
+    body.paper-shot aside {
+      padding: 14px;
+      border-right: 1px solid var(--line) !important;
+      border-bottom: 0 !important;
+    }
+    body.paper-shot aside h1 { margin-bottom: 12px; }
+    body.paper-shot aside h2 { margin: 15px 0 8px; }
+    body.paper-shot aside .control { margin: 9px 0; }
+    body.paper-shot section { padding: 14px; gap: 10px; }
+    body.paper-shot .topbar {
+      align-items: center !important;
+      flex-direction: row !important;
+    }
+    body.paper-shot .workspace {
+      grid-template-columns: minmax(560px, 760px) minmax(260px, 330px) !important;
+      justify-content: center;
+      align-items: start;
+      gap: 12px;
+    }
+    body.paper-shot .scatter-pane canvas {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1 / 1;
+    }
+    body.paper-shot .bottle canvas {
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 0.48 / 1;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 18px;
+      overflow: auto;
+    }
+
+    section {
+      padding: 18px;
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    h1 {
+      font-size: 18px;
+      line-height: 1.25;
+      margin: 0 0 16px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 13px;
+      margin: 20px 0 10px;
+      color: #344054;
+      letter-spacing: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      color: #344054;
+      margin-bottom: 7px;
+    }
+
+    select,
+    button,
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    button {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    button.primary[data-active="true"] {
+      background: var(--accent-dark);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .control {
+      margin: 12px 0;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .value {
+      font-variant-numeric: tabular-nums;
+      color: #101828;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .readout {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .title-block {
+      min-width: 0;
+    }
+
+    .title {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend {
+      min-width: 230px;
+    }
+
+    .gradient {
+      height: 10px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: linear-gradient(90deg, var(--blue), #ffffff, var(--red));
+    }
+
+    .legend-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .workspace {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(460px, 1fr) minmax(300px, 420px);
+      gap: 14px;
+    }
+
+    .pane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 0;
+      min-height: 0;
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .pane-title {
+      font-size: 12px;
+      font-weight: 750;
+      color: #344054;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      display: block;
+    }
+
+    .bottle canvas {
+      min-height: 420px;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 12px;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .legend {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body class="paper-shot">
+  <script>
+    if (new URLSearchParams(window.location.search).get("paper") === "1") {
+      document.body.classList.add("paper-shot");
+    }
+  </script>
+  <main>
+    <aside>
+      <h1>Shampoo GP-ePCA Explorer<br>Direct Gradient</h1>
+
+      <div class="control">
+        <label for="concept">コンセプト</label>
+        <select id="concept"></select>
+      </div>
+
+      <div class="control">
+        <label for="arrowMode">矢印モード</label>
+        <select id="arrowMode">
+          <option value="direct">直接勾配</option>
+          <option value="regression">線形回帰</option>
+        </select>
+      </div>
+
+      <h2>形状主成分座標</h2>
+      <div class="control">
+        <div class="slider-head">
+          <label for="pc1">PC1</label>
+          <span class="value" id="pc1Value">0.00</span>
+        </div>
+        <input id="pc1" type="range" min="-1" max="1" step="0.01" value="0">
+      </div>
+      <div class="control">
+        <div class="slider-head">
+          <label for="pc2">PC2</label>
+          <span class="value" id="pc2Value">0.00</span>
+        </div>
+        <input id="pc2" type="range" min="-1" max="1" step="0.01" value="0">
+      </div>
+      <div class="control">
+        <div class="slider-head">
+          <label for="pc3">PC3</label>
+          <span class="value" id="pc3Value">0.00</span>
+        </div>
+        <input id="pc3" type="range" min="-1" max="1" step="0.01" value="0">
+      </div>
+
+      <div class="button-row">
+        <button id="resetInput">入力リセット</button>
+        <button id="trailToggle" class="primary" data-active="false">軌跡 OFF</button>
+      </div>
+      <div class="button-row control">
+        <button id="trailReset">軌跡リセット</button>
+        <button id="labelToggle">番号 ON</button>
+      </div>
+      <div class="control">
+        <button id="backgroundToggle">背景 ON</button>
+      </div>
+
+      <div class="readout">
+        <div>矢印: 選択中モードでの効用増加方向</div>
+        <div>背景: PC1-2平面上の線形な効用変化</div>
+        <div>色: 小さい値は青、大きい値は赤</div>
+        <div id="rangeText"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="topbar">
+        <div class="title-block">
+          <div class="title" id="title">Loading</div>
+          <div class="subtitle" id="subtitle">pkl payload を読み込み中</div>
+        </div>
+        <div class="legend">
+          <div class="gradient"></div>
+          <div class="legend-labels">
+            <span id="legendMin">low</span>
+            <span>utility</span>
+            <span id="legendMax">high</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="pane scatter-pane">
+          <div class="pane-title">
+            <span>GP-ePCA PC1-2</span>
+            <span id="arrowText"></span>
+          </div>
+          <canvas id="scatter" aria-label="GP-ePCA scatter plot"></canvas>
+        </div>
+        <div class="pane bottle">
+          <div class="pane-title">
+            <span>入力ボトル形状</span>
+            <span id="shapeText"></span>
+          </div>
+          <canvas id="shape" aria-label="Bottle shape preview"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      payload: null,
+      conceptKey: null,
+      x: [0, 0, 0],
+      values: [],
+      trailOn: false,
+      trail: [],
+      trailLastX: null,
+      arrow: { x: 0, y: 0, strength: 0 },
+      arrowReferenceByConcept: {},
+      backgroundRangeByConcept: {},
+      arrowMode: "direct",
+      backgroundOn: true,
+      hoverIndex: -1,
+      labelsOn: true
+    };
+
+    const els = {
+      concept: document.getElementById("concept"),
+      arrowMode: document.getElementById("arrowMode"),
+      sliders: [document.getElementById("pc1"), document.getElementById("pc2"), document.getElementById("pc3")],
+      sliderValues: [document.getElementById("pc1Value"), document.getElementById("pc2Value"), document.getElementById("pc3Value")],
+      resetInput: document.getElementById("resetInput"),
+      trailToggle: document.getElementById("trailToggle"),
+      trailReset: document.getElementById("trailReset"),
+      labelToggle: document.getElementById("labelToggle"),
+      backgroundToggle: document.getElementById("backgroundToggle"),
+      scatter: document.getElementById("scatter"),
+      shape: document.getElementById("shape"),
+      title: document.getElementById("title"),
+      subtitle: document.getElementById("subtitle"),
+      legendMin: document.getElementById("legendMin"),
+      legendMax: document.getElementById("legendMax"),
+      rangeText: document.getElementById("rangeText"),
+      arrowText: document.getElementById("arrowText"),
+      shapeText: document.getElementById("shapeText")
+    };
+
+    function resizeCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      const width = Math.max(320, Math.floor(rect.width * scale));
+      const height = Math.max(320, Math.floor(rect.height * scale));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      return { width: width / scale, height: height / scale, ctx };
+    }
+
+    function currentConcept() {
+      return state.payload.concepts[state.conceptKey];
+    }
+
+    function utilityValues(concept, x) {
+      const basis = concept.basis;
+      const alpha = concept.alpha;
+      const lengths = concept.lengths;
+      const variance = concept.kernel_variance;
+      const nSubjects = concept.subject_names.length;
+      const values = new Array(nSubjects).fill(0);
+      for (let i = 0; i < basis.length; i += 1) {
+        const row = basis[i];
+        let sq = 0;
+        for (let d = 0; d < 3; d += 1) {
+          const diff = (x[d] - row[d]) / lengths[d];
+          sq += diff * diff;
+        }
+        const k = variance * Math.exp(-0.5 * sq);
+        const alphaRow = alpha[i];
+        for (let s = 0; s < nSubjects; s += 1) {
+          values[s] += k * alphaRow[s];
+        }
+      }
+      return values;
+    }
+
+    function fitArrow(scores, values) {
+      const n = values.length;
+      const meanX = scores.reduce((sum, p) => sum + p[0], 0) / n;
+      const meanY = scores.reduce((sum, p) => sum + p[1], 0) / n;
+      const meanV = values.reduce((sum, v) => sum + v, 0) / n;
+      let xx = 1e-8;
+      let yy = 1e-8;
+      let xy = 0;
+      let xv = 0;
+      let yv = 0;
+      for (let i = 0; i < n; i += 1) {
+        const dx = scores[i][0] - meanX;
+        const dy = scores[i][1] - meanY;
+        const dv = values[i] - meanV;
+        xx += dx * dx;
+        yy += dy * dy;
+        xy += dx * dy;
+        xv += dx * dv;
+        yv += dy * dv;
+      }
+      const det = xx * yy - xy * xy;
+      if (Math.abs(det) < 1e-12) {
+        return { x: 0, y: 0, strength: 0 };
+      }
+      const bx = (yy * xv - xy * yv) / det;
+      const by = (-xy * xv + xx * yv) / det;
+      const strength = Math.hypot(bx, by);
+      return { x: bx, y: by, strength };
+    }
+
+    function directGradientArrow(concept, x) {
+      const basis = concept.basis;
+      const componentAlpha = concept.component_alpha;
+      const lengths = concept.lengths;
+      const variance = concept.kernel_variance;
+      let c1 = 0;
+      let c2 = 0;
+      for (let i = 0; i < basis.length; i += 1) {
+        const row = basis[i];
+        let sq = 0;
+        for (let d = 0; d < 3; d += 1) {
+          const diff = (x[d] - row[d]) / lengths[d];
+          sq += diff * diff;
+        }
+        const k = variance * Math.exp(-0.5 * sq);
+        c1 += k * componentAlpha[i][0];
+        c2 += k * componentAlpha[i][1];
+      }
+      return { x: c1, y: c2, strength: Math.hypot(c1, c2) };
+    }
+
+    function arrowReferenceStrength(concept) {
+      if (state.arrowMode === "direct" && concept.component_gradient_reference_strength) {
+        return Math.max(concept.component_gradient_reference_strength, 1e-9);
+      }
+      if (state.arrowMode === "regression" && concept.arrow_reference_strength) {
+        return Math.max(concept.arrow_reference_strength, 1e-9);
+      }
+      if (state.arrowReferenceByConcept[concept.concept_label]) {
+        return state.arrowReferenceByConcept[concept.concept_label];
+      }
+      const samples = [-1, 0, 1];
+      const strengths = [];
+      for (const x1 of samples) {
+        for (const x2 of samples) {
+          for (const x3 of samples) {
+            const values = utilityValues(concept, [x1, x2, x3]);
+            strengths.push(fitArrow(concept.pc_scores, values).strength);
+          }
+        }
+      }
+      strengths.sort((a, b) => a - b);
+      const index = Math.min(strengths.length - 1, Math.floor(strengths.length * 0.9));
+      const reference = Math.max(strengths[index], 1e-9);
+      state.arrowReferenceByConcept[concept.concept_label] = reference;
+      return reference;
+    }
+
+    function arrowLengthInScoreUnits(arrow, scale, concept) {
+      const plotSpan = Math.min(scale.maxX - scale.minX, scale.maxY - scale.minY);
+      const reference = arrowReferenceStrength(concept);
+      const ratio = Math.max(0, Math.min(1.25, arrow.strength / reference));
+      return plotSpan * 0.24 * ratio;
+    }
+
+    function arrowAtInput(concept, x, values = null) {
+      if (state.arrowMode === "regression") {
+        return fitArrow(concept.pc_scores, values || utilityValues(concept, x));
+      }
+      return directGradientArrow(concept, x);
+    }
+
+    function currentArrow(concept) {
+      return arrowAtInput(concept, state.x, state.values);
+    }
+
+    function appendTrailTo(concept, nextX) {
+      const previousX = state.trailLastX || nextX;
+      const maxDelta = Math.max(...nextX.map((value, index) => Math.abs(value - previousX[index])));
+      const steps = Math.max(1, Math.ceil(maxDelta / 0.02));
+      for (let step = 1; step <= steps; step += 1) {
+        const t = step / steps;
+        const x = nextX.map((value, index) => previousX[index] + (value - previousX[index]) * t);
+        state.trail.push(arrowAtInput(concept, x));
+      }
+      state.trailLastX = [...nextX];
+      if (state.trail.length > 2000) {
+        state.trail.splice(0, state.trail.length - 2000);
+      }
+    }
+
+    function colorForValue(value, range) {
+      const min = range[0];
+      const max = range[1];
+      const t = Math.max(0, Math.min(1, (value - min) / (max - min || 1)));
+      const blue = [37, 99, 235];
+      const white = [255, 255, 255];
+      const red = [220, 38, 38];
+      const from = t < 0.5 ? blue : white;
+      const to = t < 0.5 ? white : red;
+      const local = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+      const rgb = from.map((v, i) => Math.round(v + (to[i] - v) * local));
+      return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+    }
+
+    function latentUtilityAt(concept, values, arrow, z1, z2) {
+      const n = values.length;
+      const meanZ1 = concept.pc_scores.reduce((sum, p) => sum + p[0], 0) / n;
+      const meanZ2 = concept.pc_scores.reduce((sum, p) => sum + p[1], 0) / n;
+      const meanUtility = values.reduce((sum, value) => sum + value, 0) / n;
+      return meanUtility
+        + arrow.x * (z1 - meanZ1)
+        + arrow.y * (z2 - meanZ2);
+    }
+
+    function backgroundUtilityRange(concept, scale) {
+      const key = `${concept.concept_label}:${state.arrowMode}`;
+      if (state.backgroundRangeByConcept[key]) {
+        return state.backgroundRangeByConcept[key];
+      }
+
+      let minValue = Infinity;
+      let maxValue = -Infinity;
+      const samples = [-1, -0.5, 0, 0.5, 1];
+      const corners = [
+        [scale.minX, scale.minY],
+        [scale.minX, scale.maxY],
+        [scale.maxX, scale.minY],
+        [scale.maxX, scale.maxY]
+      ];
+      for (const x1 of samples) {
+        for (const x2 of samples) {
+          for (const x3 of samples) {
+            const x = [x1, x2, x3];
+            const values = utilityValues(concept, x);
+            const arrow = state.arrowMode === "regression"
+              ? fitArrow(concept.pc_scores, values)
+              : directGradientArrow(concept, x);
+            for (const [z1, z2] of corners) {
+              const value = latentUtilityAt(concept, values, arrow, z1, z2);
+              minValue = Math.min(minValue, value);
+              maxValue = Math.max(maxValue, value);
+            }
+          }
+        }
+      }
+      const range = [minValue, maxValue];
+      state.backgroundRangeByConcept[key] = range;
+      return range;
+    }
+
+    function scatterScale(scores, width, height) {
+      const margin = { left: 54, right: 24, top: 26, bottom: 48 };
+      const xs = scores.map(p => p[0]);
+      const ys = scores.map(p => p[1]);
+      const rawMinX = Math.min(...xs);
+      const rawMaxX = Math.max(...xs);
+      const rawMinY = Math.min(...ys);
+      const rawMaxY = Math.max(...ys);
+      const centerX = (rawMinX + rawMaxX) / 2;
+      const centerY = (rawMinY + rawMaxY) / 2;
+      const span = Math.max(rawMaxX - rawMinX, rawMaxY - rawMinY, 0.6) * 1.28;
+      const minX = centerX - span / 2;
+      const maxX = centerX + span / 2;
+      const minY = centerY - span / 2;
+      const maxY = centerY + span / 2;
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      return {
+        margin, minX, maxX, minY, maxY, plotW, plotH,
+        sx: x => margin.left + (x - minX) / (maxX - minX) * plotW,
+        sy: y => margin.top + (maxY - y) / (maxY - minY) * plotH,
+        ix: px => minX + (px - margin.left) / plotW * (maxX - minX),
+        iy: py => maxY - (py - margin.top) / plotH * (maxY - minY)
+      };
+    }
+
+    function drawScatter() {
+      const concept = currentConcept();
+      const { width, height, ctx } = resizeCanvas(els.scatter);
+      const scores = concept.pc_scores;
+      const scale = scatterScale(scores, width, height);
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      drawBackgroundGradient(ctx, scale);
+
+      ctx.strokeStyle = "#e4e7ec";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i <= 5; i += 1) {
+        const x = scale.margin.left + scale.plotW * i / 5;
+        const y = scale.margin.top + scale.plotH * i / 5;
+        ctx.moveTo(x, scale.margin.top);
+        ctx.lineTo(x, scale.margin.top + scale.plotH);
+        ctx.moveTo(scale.margin.left, y);
+        ctx.lineTo(scale.margin.left + scale.plotW, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "#98a2b3";
+      ctx.beginPath();
+      ctx.rect(scale.margin.left, scale.margin.top, scale.plotW, scale.plotH);
+      ctx.stroke();
+
+      drawTrajectory(ctx, scale);
+      drawArrow(ctx, scale);
+
+      const range = backgroundUtilityRange(concept, scale);
+      els.legendMin.textContent = range[0].toFixed(2);
+      els.legendMax.textContent = range[1].toFixed(2);
+      for (let i = 0; i < scores.length; i += 1) {
+        const px = scale.sx(scores[i][0]);
+        const py = scale.sy(scores[i][1]);
+        ctx.beginPath();
+        ctx.fillStyle = colorForValue(state.values[i], range);
+        ctx.strokeStyle = i === state.hoverIndex ? "#111827" : "#475467";
+        ctx.lineWidth = i === state.hoverIndex ? 2.5 : 1;
+        ctx.arc(px, py, i === state.hoverIndex ? 7 : 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (state.labelsOn) {
+          ctx.fillStyle = "#111827";
+          ctx.font = "11px system-ui";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(concept.subject_ids[i]), px + 8, py);
+        }
+      }
+
+      if (state.hoverIndex >= 0) {
+        const i = state.hoverIndex;
+        const score = scores[i];
+        const px = scale.sx(score[0]);
+        const py = scale.sy(score[1]);
+        const text = `No.${concept.subject_ids[i]} ${concept.subject_names[i]}  f=${state.values[i].toFixed(3)}`;
+        ctx.font = "12px system-ui";
+        const tw = ctx.measureText(text).width + 14;
+        const tx = Math.min(width - tw - 10, px + 10);
+        const ty = Math.max(22, py - 10);
+        ctx.fillStyle = "rgba(17, 24, 39, 0.92)";
+        ctx.fillRect(tx, ty - 18, tw, 24);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(text, tx + 7, ty - 2);
+      }
+
+      ctx.fillStyle = "#475467";
+      ctx.font = "12px system-ui";
+      ctx.fillText("PC1", scale.margin.left + scale.plotW / 2 - 10, height - 15);
+      ctx.save();
+      ctx.translate(16, scale.margin.top + scale.plotH / 2 + 10);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("PC2", 0, 0);
+      ctx.restore();
+
+      const maxAbs = Math.max(...state.values.map(v => Math.abs(v)));
+      const reference = arrowReferenceStrength(concept);
+      const ratio = state.arrow.strength / reference;
+      const modeLabel = state.arrowMode === "direct" ? "direct gradient" : "linear regression";
+      els.arrowText.textContent = `${modeLabel} ${state.arrow.strength.toFixed(3)} / ref ${reference.toFixed(3)} (${Math.round(ratio * 100)}%) / max |f| ${maxAbs.toFixed(3)}`;
+    }
+
+    function drawBackgroundGradient(ctx, scale) {
+      if (!state.backgroundOn) return;
+      const concept = currentConcept();
+      const range = backgroundUtilityRange(concept, scale);
+      const gridSize = 40;
+      const cellW = scale.plotW / gridSize;
+      const cellH = scale.plotH / gridSize;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(scale.margin.left, scale.margin.top, scale.plotW, scale.plotH);
+      ctx.clip();
+      for (let row = 0; row < gridSize; row += 1) {
+        const z2 = scale.maxY - (row + 0.5) / gridSize * (scale.maxY - scale.minY);
+        for (let col = 0; col < gridSize; col += 1) {
+          const z1 = scale.minX + (col + 0.5) / gridSize * (scale.maxX - scale.minX);
+          const value = latentUtilityAt(concept, state.values, state.arrow, z1, z2);
+          ctx.fillStyle = colorForValue(value, range);
+          ctx.fillRect(
+            scale.margin.left + col * cellW,
+            scale.margin.top + row * cellH,
+            cellW + 0.6,
+            cellH + 0.6
+          );
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawArrow(ctx, scale) {
+      const concept = currentConcept();
+      const centerX = (scale.minX + scale.maxX) / 2;
+      const centerY = (scale.minY + scale.maxY) / 2;
+      const norm = Math.hypot(state.arrow.x, state.arrow.y);
+      if (norm < 1e-9) return;
+      const len = arrowLengthInScoreUnits(state.arrow, scale, concept);
+      if (len <= 1e-9) return;
+      const ux = state.arrow.x / norm;
+      const uy = state.arrow.y / norm;
+      const endX = centerX + ux * len;
+      const endY = centerY + uy * len;
+      const startPx = [scale.sx(centerX), scale.sy(centerY)];
+      const endPx = [scale.sx(endX), scale.sy(endY)];
+
+      ctx.strokeStyle = "#111827";
+      ctx.fillStyle = "#111827";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(startPx[0], startPx[1]);
+      ctx.lineTo(endPx[0], endPx[1]);
+      ctx.stroke();
+
+      const angle = Math.atan2(endPx[1] - startPx[1], endPx[0] - startPx[0]);
+      const pixelLen = Math.hypot(endPx[0] - startPx[0], endPx[1] - startPx[1]);
+      const head = Math.max(5, Math.min(12, pixelLen * 0.22));
+      ctx.beginPath();
+      ctx.moveTo(endPx[0], endPx[1]);
+      ctx.lineTo(endPx[0] - head * Math.cos(angle - 0.45), endPx[1] - head * Math.sin(angle - 0.45));
+      ctx.lineTo(endPx[0] - head * Math.cos(angle + 0.45), endPx[1] - head * Math.sin(angle + 0.45));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawTrajectory(ctx, scale) {
+      if (state.trail.length < 2) return;
+      const concept = currentConcept();
+      const centerX = (scale.minX + scale.maxX) / 2;
+      const centerY = (scale.minY + scale.maxY) / 2;
+      ctx.strokeStyle = "rgba(15, 118, 110, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < state.trail.length; i += 1) {
+        const arrow = state.trail[i];
+        const norm = Math.hypot(arrow.x, arrow.y);
+        if (norm < 1e-9) continue;
+        const len = arrowLengthInScoreUnits(arrow, scale, concept);
+        if (len <= 1e-9) continue;
+        const x = centerX + arrow.x / norm * len;
+        const y = centerY + arrow.y / norm * len;
+        const px = scale.sx(x);
+        const py = scale.sy(y);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    function reconstructBottle(x) {
+      const rec = state.payload.reconstruction;
+      const pc = new Array(24).fill(0);
+      pc[0] = x[0];
+      pc[1] = rec.flip_pc2_default ? -x[1] : x[1];
+      pc[2] = x[2];
+      const coef = new Array(rec.mshape.length).fill(0);
+      for (let r = 0; r < rec.mshape.length; r += 1) {
+        let sum = rec.mshape[r];
+        for (let c = 0; c < 24; c += 1) {
+          sum += rec.rotation[r][c] * pc[c] * rec.sdev[c];
+        }
+        coef[r] = sum;
+      }
+      const n = rec.npoints_default || 140;
+      const xs = [];
+      const ys = [];
+      const totalHarmonics = Math.floor(coef.length / 4);
+      const harmonicCount = Math.min(rec.harmonic_count_default || 80, totalHarmonics);
+      for (let i = 0; i <= n; i += 1) {
+        const p = i / n * Math.PI * 2;
+        let xcor = 0;
+        let ycor = 0;
+        for (let h = 1; h <= harmonicCount; h += 1) {
+          const idx = h - 1;
+          xcor += Math.cos(h * p) * coef[idx + 2 * totalHarmonics];
+          xcor += Math.sin(h * p) * coef[idx + 3 * totalHarmonics];
+          ycor += Math.cos(h * p) * coef[idx];
+          ycor += Math.sin(h * p) * coef[idx + totalHarmonics];
+        }
+        xs.push(xcor);
+        ys.push(ycor);
+      }
+      return { xs, ys };
+    }
+
+    function drawShape() {
+      const { width, height, ctx } = resizeCanvas(els.shape);
+      const { xs, ys } = reconstructBottle(state.x);
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const pad = Math.max(maxX - minX, maxY - minY) * 0.12;
+      const rangeX = maxX - minX + pad * 2;
+      const rangeY = maxY - minY + pad * 2;
+      const scale = Math.min((width - 54) / rangeX, (height - 54) / rangeY);
+      const cx = width / 2;
+      const cy = height / 2;
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+
+      ctx.strokeStyle = "#e4e7ec";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, 24);
+      ctx.lineTo(cx, height - 24);
+      ctx.moveTo(24, cy);
+      ctx.lineTo(width - 24, cy);
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i < xs.length; i += 1) {
+        const px = cx + (xs[i] - midX) * scale;
+        const py = cy - (ys[i] - midY) * scale;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(15, 118, 110, 0.08)";
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 2.2;
+      ctx.fill();
+      ctx.stroke();
+
+      els.shapeText.textContent = `(${state.x.map(v => v.toFixed(2)).join(", ")})`;
+    }
+
+    function updateAll(recordTrail = true) {
+      if (!state.payload || !state.conceptKey) return;
+      const concept = currentConcept();
+      for (let i = 0; i < 3; i += 1) {
+        els.sliderValues[i].textContent = state.x[i].toFixed(2);
+      }
+      state.values = utilityValues(concept, state.x);
+      state.arrow = currentArrow(concept);
+      if (state.trailOn && recordTrail) {
+        appendTrailTo(concept, state.x);
+      }
+      els.title.textContent = `${concept.concept_label}: ${concept.concept_name}`;
+      els.subtitle.textContent = `${concept.subject_names.length} subjects / ${concept.basis.length} basis points`;
+      els.rangeText.textContent = `現在値: min ${Math.min(...state.values).toFixed(3)} / max ${Math.max(...state.values).toFixed(3)}`;
+      drawScatter();
+      drawShape();
+    }
+
+    function setupEvents() {
+      els.concept.addEventListener("change", () => {
+        state.conceptKey = els.concept.value;
+        state.trail = [];
+        state.trailLastX = state.trailOn ? [...state.x] : null;
+        updateAll(false);
+      });
+      els.arrowMode.addEventListener("change", () => {
+        state.arrowMode = els.arrowMode.value;
+        state.trail = [];
+        state.trailLastX = state.trailOn ? [...state.x] : null;
+        updateAll(false);
+      });
+      els.sliders.forEach((slider, index) => {
+        slider.addEventListener("input", () => {
+          state.x[index] = Number(slider.value);
+          updateAll(true);
+        });
+      });
+      els.resetInput.addEventListener("click", () => {
+        state.x = [0, 0, 0];
+        els.sliders.forEach(slider => { slider.value = "0"; });
+        updateAll(true);
+      });
+      els.trailToggle.addEventListener("click", () => {
+        state.trailOn = !state.trailOn;
+        els.trailToggle.dataset.active = String(state.trailOn);
+        els.trailToggle.textContent = state.trailOn ? "軌跡 ON" : "軌跡 OFF";
+        if (state.trailOn) {
+          state.trailLastX = [...state.x];
+          state.trail.push({ ...state.arrow });
+        } else {
+          state.trailLastX = null;
+        }
+        drawScatter();
+      });
+      els.trailReset.addEventListener("click", () => {
+        state.trail = [];
+        state.trailLastX = state.trailOn ? [...state.x] : null;
+        drawScatter();
+      });
+      els.labelToggle.addEventListener("click", () => {
+        state.labelsOn = !state.labelsOn;
+        els.labelToggle.textContent = state.labelsOn ? "番号 ON" : "番号 OFF";
+        drawScatter();
+      });
+      els.backgroundToggle.addEventListener("click", () => {
+        state.backgroundOn = !state.backgroundOn;
+        els.backgroundToggle.textContent = state.backgroundOn ? "背景 ON" : "背景 OFF";
+        drawScatter();
+      });
+      els.scatter.addEventListener("mousemove", event => {
+        const concept = currentConcept();
+        const rect = els.scatter.getBoundingClientRect();
+        const mx = event.clientX - rect.left;
+        const my = event.clientY - rect.top;
+        const scale = scatterScale(concept.pc_scores, rect.width, rect.height);
+        let best = -1;
+        let bestDist = 12;
+        concept.pc_scores.forEach((score, index) => {
+          const dx = scale.sx(score[0]) - mx;
+          const dy = scale.sy(score[1]) - my;
+          const dist = Math.hypot(dx, dy);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = index;
+          }
+        });
+        if (best !== state.hoverIndex) {
+          state.hoverIndex = best;
+          drawScatter();
+        }
+      });
+      els.scatter.addEventListener("mouseleave", () => {
+        state.hoverIndex = -1;
+        drawScatter();
+      });
+      window.addEventListener("resize", () => updateAll(false));
+    }
+
+    async function boot() {
+      const response = await fetch("/api/payload");
+      if (!response.ok) {
+        throw new Error(`payload load failed: ${response.status}`);
+      }
+      state.payload = await response.json();
+      for (const key of state.payload.concept_order) {
+        const concept = state.payload.concepts[key];
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = `${key}: ${concept.concept_name}`;
+        els.concept.appendChild(option);
+      }
+      const params = new URLSearchParams(window.location.search);
+      const requestedConcept = params.get("concept");
+      state.conceptKey = state.payload.concepts[requestedConcept]
+        ? requestedConcept
+        : state.payload.concept_order[0];
+      const requestedX = ["x1", "x2", "x3"].map(name => Number(params.get(name)));
+      if (requestedX.every(Number.isFinite)) {
+        state.x = requestedX.map(value => Math.max(-1, Math.min(1, value)));
+        els.sliders.forEach((slider, index) => {
+          slider.value = String(state.x[index]);
+        });
+      }
+      els.concept.value = state.conceptKey;
+      setupEvents();
+      const requestedTrailAxis = Number(params.get("trailAxis")) - 1;
+      if (Number.isInteger(requestedTrailAxis) && requestedTrailAxis >= 0 && requestedTrailAxis < 3) {
+        const concept = currentConcept();
+        state.trailOn = true;
+        els.trailToggle.dataset.active = "true";
+        els.trailToggle.textContent = "軌跡 ON";
+        state.trail = [];
+        for (let step = 0; step <= 40; step += 1) {
+          const trailInput = [...state.x];
+          trailInput[requestedTrailAxis] = -1 + step / 20;
+          state.trail.push(arrowAtInput(concept, trailInput));
+        }
+        state.trailLastX = [...state.x];
+      }
+      updateAll(false);
+    }
+
+    boot().catch(error => {
+      document.body.innerHTML = `<div class="status">読み込みに失敗しました: ${error.message}</div>`;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

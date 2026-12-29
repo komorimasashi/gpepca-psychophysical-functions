@@ -1,0 +1,7 @@
+# Basic analysis dependencies; the recorded revision environment is kept in
+# requirements-recorded.txt.
+numpy
+scipy
+pandas
+matplotlib
+joblib
