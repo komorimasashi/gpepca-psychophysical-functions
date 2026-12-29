@@ -1,4 +1,4 @@
-"""Check the 60 manuscript table cells against saved results (no model fitting)."""
+"""Check the 60 table values in the paper against saved results (no model fitting)."""
 
 import csv
 import json
@@ -56,7 +56,7 @@ def main():
         raise SystemExit(
             f"See results/table_comparison.csv for differences: {[r for r in cells if not r[-1]]}"
         )
-    print("PASS: 60 displayed cells in 5 tables match the reanalysis manuscript.")
+    print("PASS: All 60 displayed values match Tables 1–5 in the paper.")
 
 
 if __name__ == "__main__":

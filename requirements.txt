@@ -1,5 +1,4 @@
-# Basic analysis dependencies; the recorded revision environment is kept in
-# requirements-recorded.txt.
+# See requirements-recorded.txt for the package versions used in the paper.
 numpy
 scipy
 pandas

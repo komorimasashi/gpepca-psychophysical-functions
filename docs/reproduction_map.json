@@ -1,11 +1,11 @@
 {
   "date_jst": "2026-12-29",
-  "scope": "Reanalysis manuscript. Bounds [0.03, 200]. Figure assets and table cells for comparison only.",
+  "scope": "Figures 1–11 and Tables 1–5 of the paper. GPPL hyperparameter bounds: [0.03, 200]. Reference figures and table values are used only for comparison.",
   "manuscript": {
     "included": false,
     "journal": "心理学評論",
     "accepted": "2026-12-15",
-    "version": "revise_mk_reanalysis.tex"
+    "title": "心理物理関数の形として個人差を捉える――ガウス過程事後分布集合の主成分分析"
   },
   "figures": [
     {
